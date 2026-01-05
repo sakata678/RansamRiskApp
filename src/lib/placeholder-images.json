@@ -1,0 +1,10 @@
+{
+  "placeholderImages": [
+    {
+      "id": "logo",
+      "description": "A blue shield and key icon representing ransomware risk diagnosis.",
+      "imageUrl": "/TopLogo.png",
+      "imageHint": "security shield key"
+    }
+  ]
+}

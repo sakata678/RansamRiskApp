@@ -1,0 +1,299 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 100% 97%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 210 100% 97%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 210 100% 97%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 195 74% 61%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 76 100% 62%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 195 74% 61%;
+    --radius: 0.5rem;
+    --chart-1: 195 74% 61%;
+    --chart-2: 76 100% 62%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 195 74% 61%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 76 100% 62%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 195 74% 61%;
+    --chart-1: 195 74% 61%;
+    --chart-2: 76 100% 62%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .progress-bar-indicator {
+    @apply h-full w-full flex-1 transition-all;
+  }
+}
+
+@media print {
+  /* --- 用紙設定（A4縦・余白） --- */
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background: #ffffff !important;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Noto Sans JP", sans-serif;
+    font-size: 10pt;
+    line-height: 1.6;
+  }
+
+  /* 画面専用要素は非表示 */
+  .no-print {
+    display: none !important;
+  }
+  
+  .is-printing .no-print {
+    display: none !important;
+  }
+
+  /* 印刷対象全体の横幅をA4に合わせる */
+  .print-root {
+    max-width: 190mm;
+    margin: 0 auto;
+    padding: 0 !important;
+    row-gap: 0 !important;
+    width: 100%;
+  }
+
+  /* Web向けの余白をリセット */
+  .printable-content {
+    padding: 0 !important;
+    row-gap: 0 !important; /* space-y-8 をリセット */
+  }
+
+  /* カードの影・濃い枠線を消してフラットに */
+  .print-shadow-none,
+  .printable-content .shadow,
+  .printable-content .shadow-lg {
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* 1ページ目：サマリー用グリッド */
+  .print-summary-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 縦に並べる */
+    align-items: stretch;
+  }
+
+  .print-summary-grid > .grid {
+     grid-template-columns: 1fr;
+  }
+
+  /* サマリー内のカードが途中で切れないようにする */
+  .print-summary-grid > * {
+    break-inside: avoid;
+  }
+
+  /* チャートの高さを印刷向けに調整 */
+  .printable-content .h-\[400px\],
+  .printable-content .h-\[500px\] {
+    height: 60mm !important;
+  }
+  
+  .printable-content .h-\[200px\] {
+    height: 35mm !important;
+  }
+
+  /* AIコメントのカードは新しいページから開始 */
+  .print-commentary-card {
+    break-before: page;
+    padding: 0 !important;
+  }
+  
+  .is-printing .print-commentary-card {
+     box-shadow: none !important;
+     border: none !important;
+  }
+
+  /* === 印刷時のアコーディオン強制表示 === */
+  .is-printing .print-accordion-force-open .border-b {
+    border-bottom: none !important;
+  }
+  .is-printing .print-accordion-force-open [data-state='open'] > button > svg {
+    display: none;
+  }
+  .is-printing .print-accordion-force-open [data-state='closed'] {
+    display: block !important;
+  }
+  .is-printing .print-accordion-force-open [data-state='closed'] > button > svg {
+    display: none;
+  }
+  .is-printing .print-accordion-force-open [data-state='closed'] > div[role='region'] {
+    display: block !important;
+    opacity: 1 !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    visibility: visible !important;
+  }
+  .is-printing .print-accordion-force-open [data-state='open'] > div[role='region'] {
+    display: block !important;
+    opacity: 1 !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    visibility: visible !important;
+  }
+  .is-printing .accordion-content {
+    animation: none !important;
+    overflow: visible !important;
+    height: auto !important;
+    opacity: 1 !important;
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .is-printing [data-radix-collection-item] {
+    padding-bottom: 0 !important;
+  }
+
+  /* 各AIコメントセクション内で改ページされないように */
+  .print-section-problem {
+    break-inside: avoid;
+  }
+  .print-section-measures {
+    break-inside: avoid;
+  }
+  .print-section-recommend {
+    break-before: page;
+    break-inside: avoid;
+  }
+  .print-break-before-page {
+    break-before: page;
+  }
+  
+  .print-break-inside-avoid {
+      break-inside: avoid;
+  }
+  .print-break-before-page-if-needed {
+    break-before: auto; /* Default behavior */
+  }
+  .is-printing .print-break-before-page-if-needed {
+      break-before: page;
+  }
+  
+  /* 回答一覧は最後のセクションの後で改ページ */
+  .break-before-page {
+    break-before: page;
+  }
+  
+  .printable-answers-section {
+      break-before: page;
+  }
+
+  /* 回答一覧の中のカードがページ途中で分断されないように */
+  .break-inside-avoid {
+    break-inside: avoid;
+  }
+
+  /* タイポグラフィ調整 */
+  .print-root h1,
+  .print-root .text-3xl,
+  .print-root .text-4xl {
+    font-size: 18pt !important;
+    font-weight: 700;
+    margin-bottom: 0;
+  }
+
+  .print-root h2,
+  .print-root .text-2xl {
+    font-size: 14pt !important;
+    font-weight: 600;
+    margin-bottom: 2mm;
+  }
+
+  .print-root p,
+  .print-root li,
+  .print-root .text-sm,
+  .print-root .text-base,
+  .print-root div,
+  .print-root span {
+    font-size: 10pt !important;
+    line-height: 1.6;
+  }
+  
+  .is-printing .border-b,
+  .is-printing .border,
+  .is-printing .shadow-lg {
+      border: none !important;
+      box-shadow: none !important;
+  }
+
+  .is-printing .recharts-legend-item-text {
+    font-size: 6pt !important;
+  }
+
+  .is-printing .recharts-legend-item .recharts-surface {
+    width: 8px !important;
+    height: 8px !important;
+  }
+}
+
+    
+
+    
+
+
+
+    
+
+    
+
+

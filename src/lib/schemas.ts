@@ -1,0 +1,61 @@
+import { z } from 'zod';
+
+const notEmptyString = (message: string) => z.string().min(1, { message });
+
+export const simpleDiagnosisSchema = z.object({
+  q1: notEmptyString("業種を選択してください。"),
+  q2: notEmptyString("従業員数を選択してください。"),
+  q3: notEmptyString("拠点数を選択してください。"),
+  q4: notEmptyString("テレワークの実施状況を選択してください。"),
+  q5: notEmptyString("バックアップについて回答してください。"),
+  q6: notEmptyString("リモートアクセスについて回答してください。"),
+  q7: notEmptyString("多要素認証について回答してください。"),
+  q8: notEmptyString("OS・ソフトウェアの更新について回答してください。"),
+  q9: notEmptyString("セキュリティ教育について回答してください。"),
+  q10: notEmptyString("異常検知・監視について回答してください。"),
+});
+
+export const detailedDiagnosisSchema = z.object({
+  // Profile questions, to be merged from simple diagnosis
+  q1: z.string(),
+  q2: z.string(),
+  q3: z.string(),
+  q4: z.string(),
+  // Detailed questions (d1-d36)
+  d1: z.array(z.string()).min(1, "最低1つ選択してください。"),
+  d2: z.array(z.string()).min(1, "最低1つ選択してください。"),
+  d3: z.array(z.string()).min(1, "最低1つ選択してください。"),
+  d4: notEmptyString("IT管理体制を選択してください。"),
+  d5: z.array(z.string()).min(1, "最低1つ選択してください。"),
+  d6: notEmptyString("VPN機器のアップデート運用を選択してください。"),
+  d7: notEmptyString("RDP公開状況を選択してください。"),
+  d8: z.array(z.string()).min(1, "最低1つ選択してください。"),
+  d9: notEmptyString("Webアクセスの制御を選択してください。"),
+  d10: notEmptyString("OSのアップデートポリシーを選択してください。"),
+  d11: notEmptyString("業務アプリ・ミドルウェアの更新を選択してください。"),
+  d12: notEmptyString("脆弱性情報の収集を選択してください。"),
+  d13: notEmptyString("脆弱性診断の実施を選択してください。"),
+  d14: notEmptyString("サポート終了製品（EOL）の利用状況を選択してください。"),
+  d15: notEmptyString("セキュリティパッチの緊急時対応ルールを選択してください。"),
+  d16: z.array(z.string()).min(1, "最低1つ選択してください。"),
+  d17: notEmptyString("管理者権限の分離を選択してください。"),
+  d18: notEmptyString("アカウント棚卸しを選択してください。"),
+  d19: notEmptyString("パスワード管理方法を選択してください。"),
+  d20: z.array(z.string()).min(1, "最低1つ選択してください。"),
+  d21: notEmptyString("バックアップの分離・アクセス制御を選択してください。"),
+  d22: notEmptyString("復旧テストの実施を選択してください。"),
+  d23: notEmptyString("システム停止許容時間（RTO）の定義を選択してください。"),
+  d24: notEmptyString("バックアップの暗号化・保全性を選択してください。"),
+  d25: notEmptyString("ログ管理・集中監視を選択してください。"),
+  d26: notEmptyString("ランサムウェア検知機能を選択してください。"),
+  d27: notEmptyString("不審通信・外部侵害検知（IDS/IPS/SOC）を選択してください。"),
+  d28: notEmptyString("アラート対応フローを選択してください。"),
+  d29: notEmptyString("セキュリティポリシーの有無を選択してください。"),
+  d30: notEmptyString("セキュリティ教育の実施状況を選択してください。"),
+  d31: notEmptyString("委託先とのセキュリティ取り決めを選択してください。"),
+  d32: notEmptyString("脅威情報の収集・社内共有ルールを選択してください。"),
+  d33: notEmptyString("CSIRT（インシデント対応チーム）の設置状況を選択してください。"),
+  d34: notEmptyString("インシデント対応計画（IRP）の整備状況を選択してください。"),
+  d35: notEmptyString("サプライチェーン要求の把握を選択してください。"),
+  d36: notEmptyString("テレワーク端末・自宅ネットワーク管理を選択してください。"),
+});
